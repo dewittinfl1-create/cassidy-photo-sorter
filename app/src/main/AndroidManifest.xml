@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.dewitt.cassidyphotosorter"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk
+        android:minSdkVersion="31"
+        android:targetSdkVersion="35" />
+
+    <!-- Photo access only, asked for at runtime after a plain-language
+         explanation screen. READ_MEDIA_IMAGES on Android 13+,
+         READ_EXTERNAL_STORAGE on Android 12 and below (maxSdk 32),
+         READ_MEDIA_VISUAL_USER_SELECTED so Android 14+ partial
+         ("selected photos") access is handled honestly.
+         NO INTERNET permission: sorting is 100% on-device, nothing
+         is uploaded anywhere, ever. Cleanup goes through Android's
+         own trash dialog (MediaStore.createTrashRequest) — the app
+         can never delete silently. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BucketActivity"
+            android:exported="false"
+            android:label="Photos" />
+
+        <activity
+            android:name=".DuplicatesActivity"
+            android:exported="false"
+            android:label="Possible duplicates" />
+
+        <activity
+            android:name=".PhotoViewActivity"
+            android:exported="false"
+            android:label="Photo" />
+
+    </application>
+</manifest>
